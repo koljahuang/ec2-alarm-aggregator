@@ -1,0 +1,51 @@
+{
+  "region": "ap-northeast-1",
+  "project_name": "ec2-alarm-aggregator",
+  "ec2_filter_tag_key": "Monitor",
+  "ec2_filter_tag_value": "true",
+  "notification_emails": [
+    "[email]"
+  ],
+  "alarm_evaluation_periods": 3,
+  "alarm_period_seconds": 300,
+  "aggregation_window_minutes": 5,
+
+  "alarms": {
+    "cpu_high": {
+      "enabled": true,
+      "threshold": 80,
+      "description": "CPU utilization percentage"
+    },
+    "status_check": {
+      "enabled": true,
+      "description": "Instance and system status check"
+    },
+    "memory_high": {
+      "enabled": true,
+      "threshold": 85,
+      "description": "Memory usage percentage (requires CloudWatch Agent)"
+    },
+    "disk_high": {
+      "enabled": true,
+      "threshold": 85,
+      "path": "/",
+      "fstype": "xfs",
+      "description": "Disk usage percentage (requires CloudWatch Agent)"
+    },
+    "network_in_high": {
+      "enabled": false,
+      "threshold": 500000000,
+      "description": "Network inbound bytes (500MB default, adjust per instance type)"
+    },
+    "network_out_high": {
+      "enabled": false,
+      "threshold": 500000000,
+      "description": "Network outbound bytes (500MB default, adjust per instance type)"
+    },
+    "cpu_credit_low": {
+      "enabled": false,
+      "threshold": 50,
+      "description": "CPU credit balance for T-series instances only"
+    }
+  }
+}
